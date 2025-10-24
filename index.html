@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWTON-TECH DEV</title>
+<style>
+body { margin:0; font-family: monospace; background: #000; color: #0f0; }
+#login { position:fixed; inset:0; background: #000; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+#login input { padding:10px; margin:10px; background:#111; color:#0f0; border:1px solid #0f0; }
+#login button { padding:10px; background:#000; border:1px solid #0f0; color:#0f0; cursor:pointer; }
+#overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); color:#0f0; display:flex; justify-content:center; align-items:center; font-size:20px; text-align:center; cursor:pointer; }
+#main { display:none; padding:20px; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>NEWTON-TECH DEV</h1>
+  <input type="password" id="pass" placeholder="Enter password">
+  <button id="enter">Access</button>
+</div>
+
+<div id="overlay">
+  Autoplay blocked!<br>Tap anywhere to enable audio.
+</div>
+
+<div id="main">
+  <h2>Welcome to NEWTON-TECH DEV</h2>
+  <p>Audio should now play. Use controls below:</p>
+  <button id="playBtn">Play</button>
+  <button id="pauseBtn">Pause</button>
+</div>
+
+<audio id="music" src="https://h.uguu.se/QMkNfDjB.mp3" loop></audio>
+
+<script>
+const correctPassword = "newton2024";
+const enterBtn = document.getElementById('enter');
+const passInput = document.getElementById('pass');
+const login = document.getElementById('login');
+const overlay = document.getElementById('overlay');
+const main = document.getElementById('main');
+const music = document.getElementById('music');
+const playBtn = document.getElementById('playBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+
+function tryPlay() {
+  music.play().catch(() => {
+    overlay.style.display = 'flex';
+  });
+}
+
+enterBtn.addEventListener('click', () => {
+  if(passInput.value === correctPassword){
+    login.style.display = 'none';
+    main.style.display = 'block';
+    tryPlay();
+  } else {
+    alert('Wrong password');
+  }
+});
+
+overlay.addEventListener('click', () => {
+  music.play().then(() => overlay.style.display = 'none');
+});
+
+playBtn.addEventListener('click', () => music.play());
+pauseBtn.addEventListener('click', () => music.pause());
+</script>
+
+</body>
+</html>
